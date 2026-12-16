@@ -24,4 +24,5 @@ work.
 - Every Convex function is public and must call `authorize(args.secret)` first. Every server function must call `requireOwner()` first, except `login` and `getSession`.
 - Secrets: `ADMIN_MUTATION_SECRET` and `ADMIN_PASSWORD_HASH` (SHA-256 hex of the password in 1Password item `aftenposten-quiz.magnusrodseth.com`) live in Convex env. `CONVEX_URL`, `ADMIN_MUTATION_SECRET` and `SESSION_SECRET` live in Vercel env (production).
 - Sessions last 30 days and renew daily. To sign out every device, rotate `SESSION_SECRET` in Vercel and redeploy.
-- Deploy: `npx convex deploy -y`, then `vercel deploy --prod`.
+- Deploy: pushing `main` deploys to Vercel. Changes in `convex/` also need `npx convex deploy -y`.
+- README banner: edit `docs/banner/banner.html`, render it at 1280x640 with device scale 2, and save it as `docs/banner.png`.
