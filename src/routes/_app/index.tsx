@@ -104,7 +104,7 @@ function TodayPage() {
           <StatTile
             label="Snitt 30 dager"
             value={fmt1(month.recent)}
-            hint={month.delta === null ? `${month.count} runder` : `${month.delta >= 0 ? "+" : "−"}${fmt1(Math.abs(month.delta))} mot forrige 30`}
+            hint={month.delta === null ? plural(month.count, "runde", "runder") : `${month.delta >= 0 ? "+" : "−"}${fmt1(Math.abs(month.delta))} mot forrige 30`}
           />
           <StatTile label="Snitt totalt" value={fmt1(summary.mean)} hint={plural(summary.count, "runde", "runder")} />
           <StatTile

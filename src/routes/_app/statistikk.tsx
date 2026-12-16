@@ -249,8 +249,8 @@ function StatsPage() {
           <StatTile label="Spredning" value={`± ${fmt1(summary.stdev)}`} hint="Standardavvik" />
           <StatTile label="Rekke nå" value={plural(s.streak.current.length, "dag", "dager")} hint={s.streak.current.length ? `Siden ${formatDayMonth(s.streak.current.start!)}` : "Logg i dag for å starte"} />
           <StatTile label="Lengste rekke" value={plural(s.streak.longest.length, "dag", "dager")} hint={streakText(s.streak.longest)} />
-          <StatTile label="Snitt 7 dager" value={fmt1(s.week.recent)} hint={s.week.delta === null ? `${s.week.count} runder` : `${signed(s.week.delta)} mot uka før`} />
-          <StatTile label="Snitt 30 dager" value={fmt1(s.month.recent)} hint={s.month.delta === null ? `${s.month.count} runder` : `${signed(s.month.delta)} mot 30 dager før`} />
+          <StatTile label="Snitt 7 dager" value={fmt1(s.week.recent)} hint={s.week.delta === null ? plural(s.week.count, "runde", "runder") : `${signed(s.week.delta)} mot uka før`} />
+          <StatTile label="Snitt 30 dager" value={fmt1(s.month.recent)} hint={s.month.delta === null ? plural(s.month.count, "runde", "runder") : `${signed(s.month.delta)} mot 30 dager før`} />
           <StatTile label="Beste" value={summary.best ? `${summary.best.score}` : "–"} hint={summary.best ? `Første gang ${formatDayMonth(summary.best.date)}` : undefined} />
           <StatTile label="Svakeste" value={summary.worst ? `${summary.worst.score}` : "–"} hint={summary.worst ? formatDayMonth(summary.worst.date) : undefined} />
           <StatTile label="Dekning" value={fmtPct(s.coverage)} hint="Dager logget siden start" />
