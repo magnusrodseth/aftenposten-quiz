@@ -85,9 +85,9 @@ function FilterSelect({
         <SelectTrigger className="h-11 w-full rounded-full border-line bg-white px-4 text-sm font-normal">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent position="popper" align="start" className="max-h-72 rounded-[4px] ring-line">
           {options.map((o) => (
-            <SelectItem key={o.value} value={o.value}>
+            <SelectItem key={o.value} value={o.value} className="min-h-10 rounded-[2px] pr-8 pl-3 text-sm">
               {o.label}
             </SelectItem>
           ))}

@@ -315,9 +315,9 @@ function StatsPage() {
             <SelectTrigger aria-label="Velg år" className="h-10 w-28 rounded-full border-line px-4">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent position="popper" align="start" className="max-h-72 rounded-[4px] ring-line">
               {years.map((y) => (
-                <SelectItem key={y} value={y}>
+                <SelectItem key={y} value={y} className="min-h-10 rounded-[2px] pr-8 pl-3 text-sm">
                   {y}
                 </SelectItem>
               ))}
