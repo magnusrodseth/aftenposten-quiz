@@ -108,7 +108,7 @@ export function HistoryChart({
         <ChartTooltip
           cursor={{ stroke: "var(--ink-faint)", strokeWidth: 1 }}
           content={({ active, payload }) => {
-            const p = active ? payload?.[0]?.payload : null
+            const p = active && payload.length ? payload[0].payload : null
             if (!p) return null
             return (
               <Tip
@@ -169,7 +169,7 @@ export function DistributionChart({
         <ChartTooltip
           cursor={{ fill: "rgb(0 7 36 / 0.05)" }}
           content={({ active, payload }) => {
-            const p = active ? payload?.[0]?.payload : null
+            const p = active && payload.length ? payload[0].payload : null
             if (!p) return null
             return (
               <Tip
@@ -203,7 +203,7 @@ export function WeekdayChart({ data }: { data: Array<WeekdayRow> }) {
         <ChartTooltip
           cursor={{ fill: "rgb(0 7 36 / 0.05)" }}
           content={({ active, payload }) => {
-            const p = active ? payload?.[0]?.payload : null
+            const p = active && payload.length ? payload[0].payload : null
             if (!p) return null
             return (
               <Tip
@@ -248,7 +248,7 @@ export function PeriodChart({
         <ChartTooltip
           cursor={{ fill: "rgb(0 7 36 / 0.05)" }}
           content={({ active, payload }) => {
-            const p = active ? payload?.[0]?.payload : null
+            const p = active && payload.length ? payload[0].payload : null
             if (!p) return null
             return (
               <Tip

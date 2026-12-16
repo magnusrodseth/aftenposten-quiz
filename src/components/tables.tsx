@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils"
 
 type Dir = "asc" | "desc"
 
-function SortHeader<K extends string>({
+function SortHeader<TKey extends string>({
   label,
   column,
   sort,
@@ -31,9 +31,9 @@ function SortHeader<K extends string>({
   className,
 }: {
   label: string
-  column: K
-  sort: { key: K; dir: Dir }
-  onSort: (key: K) => void
+  column: TKey
+  sort: { key: TKey; dir: Dir }
+  onSort: (key: TKey) => void
   className?: string
 }) {
   const active = sort.key === column
@@ -58,9 +58,9 @@ function SortHeader<K extends string>({
   )
 }
 
-function useSort<K extends string>(initial: { key: K; dir: Dir }) {
+function useSort<TKey extends string>(initial: { key: TKey; dir: Dir }) {
   const [sort, setSort] = useState(initial)
-  const onSort = (key: K) =>
+  const onSort = (key: TKey) =>
     setSort((s) =>
       s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: key === initial.key ? initial.dir : "desc" },
     )

@@ -15,3 +15,13 @@ work.
 
 <!-- To turn this off, run npx convex ai-files disable. -->
 <!-- END:convex-agent-rules -->
+
+## Project notes
+
+- UI follows the taste canvas in `taste/aftenposten/index.html`. Read its `:root` values and header rules before UI work.
+- Dev stack: `bun run dev` / `dev:status` / `dev:stop` (background, log in `.local/dev.log`). Dev logs in with `DEV_LOGIN_PASSWORD` from `.env.local`, which only the dev Convex deployment accepts. Seed dev data with `bun scripts/seed-dev.ts` (refuses non-dev deployments).
+- Checks: `bun run typecheck`, `bun run lint`, `bun test`, `bun run build`.
+- Every Convex function is public and must call `authorize(args.secret)` first. Every server function must call `requireOwner()` first, except `login` and `getSession`.
+- Secrets: `ADMIN_MUTATION_SECRET` and `ADMIN_PASSWORD_HASH` (SHA-256 hex of the password in 1Password item `aftenposten-quiz.magnusrodseth.com`) live in Convex env. `CONVEX_URL`, `ADMIN_MUTATION_SECRET` and `SESSION_SECRET` live in Vercel env (production).
+- Sessions last 30 days and renew daily. To sign out every device, rotate `SESSION_SECRET` in Vercel and redeploy.
+- Deploy: `npx convex deploy -y`, then `vercel deploy --prod`.

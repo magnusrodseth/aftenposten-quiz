@@ -23,8 +23,29 @@ export const upsert = mutation({
       .withIndex("by_date", (q) => q.eq("date", args.date))
       .unique()
     const value = { date: args.date, score: args.score, updatedAt: Date.now() }
-    if (existing) await ctx.db.replace(existing._id, value)
+    if (existing) await ctx.db.replace("scores", existing._id, value)
     else await ctx.db.insert("scores", value)
+  },
+})
+
+/** Undo of a delete: puts the score back unless the day was logged again meanwhile. */
+export const restore = mutation({
+  args: { secret: v.string(), date: v.string(), score: v.number() },
+  handler: async (ctx, args) => {
+    authorize(args.secret)
+    assertDate(args.date)
+    assertScore(args.score)
+    const existing = await ctx.db
+      .query("scores")
+      .withIndex("by_date", (q) => q.eq("date", args.date))
+      .unique()
+    if (existing) return { restored: false }
+    await ctx.db.insert("scores", {
+      date: args.date,
+      score: args.score,
+      updatedAt: Date.now(),
+    })
+    return { restored: true }
   },
 })
 
@@ -38,6 +59,6 @@ export const remove = mutation({
       .withIndex("by_date", (q) => q.eq("date", args.date))
       .unique()
     if (!existing) throw new ConvexError("Not found")
-    await ctx.db.delete(existing._id)
+    await ctx.db.delete("scores", existing._id)
   },
 })

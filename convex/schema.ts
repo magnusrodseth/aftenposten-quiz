@@ -11,5 +11,7 @@ export default defineSchema({
     key: v.string(),
     count: v.number(),
     startedAt: v.number(),
-  }).index("by_key", ["key"]),
+  })
+    .index("by_key", ["key"])
+    .index("by_startedAt", ["startedAt"]),
 })

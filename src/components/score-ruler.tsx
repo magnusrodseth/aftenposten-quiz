@@ -58,6 +58,8 @@ export function ScoreRuler({
   function onScroll() {
     const el = ref.current
     if (!el) return
+    if (target.current !== null && Math.abs(el.scrollLeft - target.current * STEP) < 1)
+      target.current = null
     const index = clamp(Math.round(el.scrollLeft / STEP))
     if (index === shown.current) return
     shown.current = index
@@ -96,8 +98,14 @@ export function ScoreRuler({
     }
   }
 
+  /** The user took over from a programmatic glide: every value counts again. */
+  function cancelGlide() {
+    target.current = null
+  }
+
   // Touch and trackpads scroll natively. A mouse has no horizontal drag, so add one.
   function onPointerDown(event: React.PointerEvent) {
+    cancelGlide()
     if (event.pointerType !== "mouse" || !ref.current) return
     drag.current = { x: event.clientX, left: ref.current.scrollLeft, moved: false }
     ref.current.style.scrollSnapType = "none"
@@ -120,6 +128,7 @@ export function ScoreRuler({
       const index = clamp(Math.round(el.scrollLeft / STEP))
       suppressClick.current = true
       scrollToValue(index, true)
+      cancelGlide()
       shown.current = index
       onChange(index)
     }
@@ -138,6 +147,8 @@ export function ScoreRuler({
         aria-valuetext={`${value} av ${MAX_SCORE} riktige`}
         data-vaul-no-drag=""
         onScroll={onScroll}
+        onWheel={cancelGlide}
+        onTouchStart={cancelGlide}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

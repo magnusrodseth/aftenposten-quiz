@@ -16,7 +16,7 @@ import { capitalize, daysBetween, formatLong, todayIso } from "@/lib/dates"
 import { haptic } from "@/lib/haptics"
 import { MAX_SCORE } from "@/lib/quiz"
 import type { Entry } from "@/lib/stats"
-import { deleteScore, saveScore } from "@/server/scores"
+import { deleteScore, restoreScore, saveScore } from "@/server/scores"
 
 type OpenOptions = { date?: string }
 type DrawerApi = { open: (options?: OpenOptions) => void }
@@ -123,8 +123,15 @@ function ScoreForm({
         action: {
           label: "Angre",
           onClick: async () => {
-            await saveScore({ data: { date, score: removed } })
-            await router.invalidate()
+            try {
+              const { restored } = await restoreScore({
+                data: { date, score: removed },
+              })
+              if (!restored) toast("Dagen er allerede logget på nytt.")
+              await router.invalidate()
+            } catch {
+              toast.error("Kunne ikke angre. Logg dagen på nytt.")
+            }
           },
         },
       })

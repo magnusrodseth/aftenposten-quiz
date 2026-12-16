@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start"
 import { getRequestHeader } from "@tanstack/react-start/server"
 import { api } from "../../convex/_generated/api"
 import { backend } from "./backend"
+import { clientBucket } from "./client-bucket"
 import {
   createSession,
   destroySession,
@@ -17,7 +18,7 @@ export const login = createServerFn({ method: "POST" })
   .validator((data: unknown) => {
     const password =
       data && typeof data === "object" && "password" in data
-        ? (data as { password: unknown }).password
+        ? (data).password
         : undefined
     return { password: typeof password === "string" ? password : "" }
   })
@@ -31,7 +32,9 @@ export const login = createServerFn({ method: "POST" })
       const ip = process.env.VERCEL
         ? (getRequestHeader("x-vercel-forwarded-for") ?? "unknown")
         : "local"
-      const key = createHmac("sha256", secret).update(ip).digest("hex")
+      const key = createHmac("sha256", secret)
+        .update(clientBucket(ip))
+        .digest("hex")
       const hash = createHash("sha256").update(password).digest("hex")
       const result = await client.mutation(api.auth.checkPassword, {
         secret,
