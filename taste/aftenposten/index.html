@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Aftenposten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  :root {
+    --taste-ground: #ffffff;
+    --taste-ground-soft: #f7f8f8;
+    --taste-ink: #000724;
+    --taste-ink-soft: #4d5166;
+    --taste-ink-faint: #808391;
+    --taste-line: rgb(0 7 36 / .1);
+    --taste-accent: #b3003b;
+    --taste-serif: "Newsreader", Georgia, serif;
+    --taste-sans: "Schibsted Grotesk", system-ui, sans-serif;
+    --taste-radius: 4px;
+    --taste-ease: ease;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · AFTENPOSTEN
+Source:   https://www.aftenposten.no and /tag/quiz · captured 16.12.2026 · desktop 1440 and phone
+Feels:    a broadsheet on a screen: navy-black ink on white, serif headlines, tiny sans labels, no decoration
+Rules:    - Ink #000724 (navy-black, never #000) / #4d5166 / #808391 on #fff; hairlines are ink at 10%, 1px
+          - Headlines serif 500 at 23/27 (cards) and 36/40 (lead), tracking -0.013em; body serif 19/29
+          - Labels sans 12/16: section 600 in ink, then a 1px rule, then the tag 400 in #4d5166
+          - Cards: 1px hairline, radius 4, 24px padding, 16px gaps; pills radius 999 at 14/20 600
+          - Colour only for state: one red ≈#b3003b for time and "new"; hover is colour or underline, 0.2s ease
+Swaps:    Publico Headline/Text → Newsreader (licensed); Graphik → Schibsted Grotesk (licensed)
+Avoid:    shadows, gradients, coloured fills, rounded corners above 4 on cards, bold serif, centred body text
+Note:     source.png is the reference: not committed, remove it before sharing. Values marked ≈ were read by eye.
+-->
+
+<template id="source" data-name="Source · aftenposten.no/tag/quiz, desktop 1440×900" data-w="720">
+  <style>:host { display: block; background: #fff; } img { display: block; width: 100%; height: auto; } p { margin: 0; padding: 10px 14px; font: 12px/16px var(--taste-sans); color: var(--taste-ink-soft); }</style>
+  <img src="source.png" alt="Aftenposten quiz tag page: header with wordmark, Quiz heading, two article cards">
+  <p>aftenposten.no/tag/quiz · 1440×900 · captured 16.12.2026 after accepting the consent dialog</p>
+</template>
+
+<template id="palette" data-name="Palette · navy-black on white, one red" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 120px; border-radius: 4px; overflow: hidden; outline: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+    .keys i { display: block; width: 14px; height: 14px; border-radius: 2px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .role { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:80;background:#fff"></div><div style="flex:9;background:#000724"></div><div style="flex:4;background:#f7f8f8"></div><div style="flex:3;background:#4d5166"></div><div style="flex:2;background:#808391"></div><div style="flex:1;background:#b3003b"></div><div style="flex:1;background:#13308a"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#fff"></i>#ffffff<div class="role">ground · page and cards, 80%</div></div>
+      <div><i style="background:#000724"></i>#000724<div class="role">ink · headlines, labels, 9%</div></div>
+      <div><i style="background:#f7f8f8"></i>#f7f8f8<div class="role">ground soft · bands</div></div>
+      <div><i style="background:#4d5166"></i>#4d5166<div class="role">ink soft · tags, captions</div></div>
+      <div><i style="background:#808391"></i>#808391<div class="role">ink faint · meta</div></div>
+      <div><i style="background:#b3003b"></i>≈#b3003b<div class="role">red · minutes since, only</div></div>
+      <div><i style="background:#13308a"></i>≈#13308a<div class="role">navy · subscribe pill only</div></div>
+      <div><i style="background:rgb(0 7 36 / .1)"></i>ink 10%<div class="role">hairline · every border</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · a news serif and a grotesk" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); }
+    .card { padding: 28px; display: grid; gap: 28px; }
+    .fam { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; align-items: end; }
+    .aa { font-size: 104px; line-height: .8; }
+    .set { font: 14px/21px var(--taste-sans); color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 14px; border-top: 1px solid var(--taste-line); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--taste-line); font-size: 22px; }
+    .weights span { font: 400 12px var(--taste-sans); color: var(--taste-ink-soft); }
+    .name { grid-column: 1 / -1; font: 12px var(--taste-sans); color: var(--taste-ink-soft); }
+    .serif { font-family: var(--taste-serif); } .sans { font-family: var(--taste-sans); }
+  </style>
+  <div class="card">
+    <div class="fam serif">
+      <div class="aa" style="font-weight:500;letter-spacing:-0.02em">Aa</div>
+      <div class="set serif" style="font-family:var(--taste-serif)">ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ abcdefghijklmnopqrstuvwxyzæøå 0123456789</div>
+      <div class="weights">
+        <div style="font-weight:500;letter-spacing:-0.013em">Hvem vant ukens quiz? <span>500 · headlines</span></div>
+        <div style="font-weight:400">Her samler vi alle svarene. <span>400 · standfirst, body</span></div>
+      </div>
+      <div class="name">Newsreader (Google Fonts, OFL) ← Publico Headline / Publico Text</div>
+    </div>
+    <div class="fam sans">
+      <div class="aa" style="font-weight:600;letter-spacing:-0.03em">Aa</div>
+      <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ abcdefghijklmnopqrstuvwxyzæøå 0123456789</div>
+      <div class="weights">
+        <div style="font-weight:600">Kultur <span>600 · section labels, pills</span></div>
+        <div style="font-weight:500">Spørsmål og svar <span>500 · buttons</span></div>
+        <div style="font-weight:400">Relaterte emner <span>400 · nav, tags, meta</span></div>
+      </div>
+      <div class="name">Schibsted Grotesk (Google Fonts, OFL) ← Graphik</div>
+    </div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · lead headline to label" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); }
+    .row { display: grid; grid-template-columns: 1fr 210px; align-items: baseline; gap: 24px; padding: 14px 28px; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: 0; padding-top: 28px; } .row:last-child { padding-bottom: 28px; }
+    .label { font: 12px/16px var(--taste-sans); color: var(--taste-ink-soft); }
+  </style>
+  <div class="row"><span style="font:500 36px/40px var(--taste-serif);letter-spacing:-0.013em">Tolv rette på rad i desember</span><span class="label">lead headline · serif 500 · 36/40 · −0.013em</span></div>
+  <div class="row"><span style="font:500 26px/30px var(--taste-serif);letter-spacing:-0.012em">Ukens resultater</span><span class="label">page title · serif 500 · 26/30 · −0.012em</span></div>
+  <div class="row"><span style="font:500 23px/27px var(--taste-serif);letter-spacing:-0.013em">Hvilken by har flest broer?</span><span class="label">card headline · serif 500 · 23/27</span></div>
+  <div class="row"><span style="font:400 19px/29px var(--taste-serif)">Her samler vi alle dagens svar.</span><span class="label">standfirst · serif 400 · 19/29</span></div>
+  <div class="row"><span style="font:400 15px/19px var(--taste-sans)">Nyheter</span><span class="label">nav · sans 400 · 15/19</span></div>
+  <div class="row"><span style="font:600 14px/20px var(--taste-sans)">Logg poeng</span><span class="label">pill · sans 600 · 14/20</span></div>
+  <div class="row"><span style="font:600 12px/16px var(--taste-sans)">Kultur <span style="font-weight:400;color:var(--taste-ink-soft);border-left:1px solid var(--taste-line);padding-left:8px;margin-left:4px">Quiz</span></span><span class="label">label · sans 600 / 400 · 12/16</span></div>
+</template>
+
+<template id="signature" data-name="Signature · teaser card, label over serif headline" data-w="900">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); padding: 32px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    article { border: 1px solid var(--taste-line); border-radius: var(--taste-radius); padding: 24px; display: grid; gap: 14px; }
+    .pic { aspect-ratio: 3/2; border-radius: 0; position: relative; overflow: hidden; }
+    .a { background: radial-gradient(120% 90% at 70% 20%, #f4e2c8 0%, #d8a978 35%, #7a4a2c 75%, #2b1a12 100%); }
+    .a::after { content: ""; position: absolute; left: 18%; bottom: -8%; width: 46%; height: 70%; border-radius: 50% 50% 0 0; background: radial-gradient(60% 60% at 50% 35%, #2d3a5a, #0b122e); }
+    .b { background: linear-gradient(180deg, #0b2a5c 0%, #154a8c 55%, #e9b448 56%, #f4cf6a 100%); }
+    .b::after { content: ""; position: absolute; left: 30%; top: 22%; width: 40%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe7a3, #f08a24 60%, #a23e00); box-shadow: 0 0 60px #f0a24a88; }
+    .label { font: 600 12px/16px var(--taste-sans); }
+    .label span { font-weight: 400; color: var(--taste-ink-soft); border-left: 1px solid var(--taste-line); padding-left: 8px; margin-left: 4px; }
+    h3 { margin: 0; font: 500 23px/27px var(--taste-serif); letter-spacing: -0.013em; }
+    a { color: inherit; text-decoration: none; transition: color .2s ease; }
+    a:hover h3, a:focus-visible h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--taste-ink); outline-offset: 4px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <div class="grid">
+    <a href="#"><article><div class="pic a" role="img" aria-label="Warm portrait light"></div><div class="label">Kultur<span>Quiz</span></div><h3>Hvilken norsk forfatter skrev flest romaner i fjor?</h3></article></a>
+    <a href="#"><article><div class="pic b" role="img" aria-label="Sun setting over a blue sky"></div><div class="label">Vitenskap<span>Quiz</span></div><h3>Hvor lang tid bruker lyset fra solen hit?</h3></article></a>
+  </div>
+</template>
+
+<template id="pills" data-name="Button · pills, filled and outlined, every state" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .grid { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 14px 18px; padding: 28px; align-items: center; }
+    .lab { font-size: 12px; color: var(--taste-ink-soft); }
+    button { font: 600 14px/20px var(--taste-sans); border-radius: 999px; padding: 7px 16px; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+    .fill { color: #fff; background: var(--taste-ink); border: 1px solid var(--taste-ink); }
+    .fill:hover, .fill.h { background: #1a203a; }
+    .fill:active, .fill.p { background: #4d5166; }
+    .line { color: var(--taste-ink); background: #fff; border: 1px solid var(--taste-line); font-weight: 500; padding: 7px 24px; }
+    .line:hover, .line.h { background: #f7f8f8; }
+    .line:active, .line.p { background: #e5e6e9; }
+    button:focus-visible, button.f { outline: 2px solid var(--taste-ink); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <div class="grid">
+    <span class="lab">rest</span><span class="lab">hover</span><span class="lab">press</span><span class="lab">focus</span>
+    <button class="fill" type="button">Logg poeng</button><button class="fill h" type="button">Logg poeng</button><button class="fill p" type="button">Logg poeng</button><button class="fill f" type="button">Logg poeng</button>
+    <button class="line" type="button">Statistikk</button><button class="line h" type="button">Statistikk</button><button class="line p" type="button">Statistikk</button><button class="line f" type="button">Statistikk</button>
+  </div>
+</template>
+
+<template id="list" data-name="List row · latest list with red minutes" data-w="320">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); padding: 24px; }
+    .box { border: 1px solid var(--taste-line); border-radius: var(--taste-radius); padding: 24px; }
+    h4 { margin: 0 0 12px; font: 600 19px/24px var(--taste-serif); letter-spacing: -0.01em; }
+    a { display: block; padding: 12px 0; border-top: 1px solid var(--taste-line); color: inherit; text-decoration: none; }
+    a:hover b, a:focus-visible b { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--taste-ink); outline-offset: 2px; }
+    .meta { font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-soft); }
+    .meta em { font-style: normal; font-weight: 600; color: var(--taste-accent); margin-right: 6px; }
+    b { display: block; margin-top: 4px; font: 600 15px/19px var(--taste-sans); }
+  </style>
+  <div class="box"><h4>Siste runder</h4>
+    <a href="#"><div class="meta"><em>11 min</em>Tirsdag</div><b>12 av 14 riktige i dag</b></a>
+    <a href="#"><div class="meta"><em>1 d</em>Mandag</div><b>Ny personlig rekord: 14 av 14</b></a>
+    <a href="#"><div class="meta">3 d · Lørdag</div><b>9 av 14, svakeste på en måned</b></a>
+  </div>
+</template>
+
+<template id="application" data-name="Application · daily score card" data-w="400">
+  <style>
+    :host { display: block; background: var(--taste-ground-soft); color: var(--taste-ink); padding: 24px; }
+    .card { background: #fff; border: 1px solid var(--taste-line); border-radius: var(--taste-radius); padding: 24px; display: grid; gap: 16px; }
+    .label { font: 600 12px/16px var(--taste-sans); }
+    .label span { font-weight: 400; color: var(--taste-ink-soft); border-left: 1px solid var(--taste-line); padding-left: 8px; margin-left: 4px; }
+    .score { font: 500 88px/80px var(--taste-serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .score small { font-size: 32px; color: var(--taste-ink-faint); letter-spacing: 0; }
+    p { margin: 0; font: 400 17px/25px var(--taste-serif); color: var(--taste-ink-soft); }
+    .row { display: flex; gap: 8px; }
+    button { font: 600 14px/20px var(--taste-sans); border-radius: 999px; padding: 9px 18px; cursor: pointer; border: 1px solid var(--taste-ink); background: var(--taste-ink); color: #fff; transition: background-color .2s ease; }
+    button.o { background: #fff; color: var(--taste-ink); border-color: var(--taste-line); }
+    button:hover { background: #1a203a; } button.o:hover { background: #f7f8f8; }
+    button:focus-visible { outline: 2px solid var(--taste-ink); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <div class="card">
+    <div class="label">I dag<span>Onsdag 16. desember</span></div>
+    <div class="score">12<small> / 14</small></div>
+    <p>Snittet ditt denne måneden er 10,4. Tre dager på rad over ti.</p>
+    <div class="row"><button type="button">Endre</button><button class="o" type="button">Se statistikk</button></div>
+  </div>
+</template>
+</body>
+</html>
